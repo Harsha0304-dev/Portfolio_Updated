@@ -1,0 +1,278 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#0A0F1E;--offwhite:#F0EEE8;--indigo:#6366F1;--amber:#F59E0B;--slate:#8892A4;--card-bg:#111827;--border-clr:rgba(99,102,241,0.18)}
+  body{background:var(--navy);color:var(--offwhite);font-family:'Inter',sans-serif;line-height:1.6}
+  .wrap{max-width:780px;margin:0 auto;padding:0 1.5rem}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border-clr);position:sticky;top:0;background:rgba(10,15,30,0.92);backdrop-filter:blur(8px);z-index:10}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-0.02em;color:var(--offwhite)}
+  .logo span{color:var(--indigo)}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{font-size:0.82rem;color:var(--slate);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--offwhite)}
+  .hero{padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(99,102,241,0.13) 0%,transparent 70%);pointer-events:none}
+  .hero-eyebrow{font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+  .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:28px;height:1px;background:var(--indigo);opacity:0.5}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1rem}
+  h1 .line2{color:var(--indigo)}
+  .hero-sub{font-size:1rem;color:var(--slate);max-width:480px;margin:0 auto 2rem;line-height:1.7}
+  .terminal{background:#0D1117;border:1px solid var(--border-clr);border-radius:10px;padding:1rem 1.25rem;max-width:420px;margin:0 auto 2.5rem;text-align:left;font-family:monospace;font-size:0.82rem}
+  .t-bar{display:flex;gap:6px;margin-bottom:0.75rem}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .d-r{background:#FF5F57}.d-y{background:#FEBC2E}.d-g{background:#28C840}
+  .t-line{color:#8892A4;margin-bottom:2px}
+  .t-line .cmd{color:#A78BFA}
+  .t-line .out{color:#34D399}
+  .t-line .str{color:var(--amber)}
+  .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:0.65rem 1.4rem;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s}
+  .btn-primary{background:var(--indigo);color:#fff;border:none}
+  .btn-primary:hover{background:#818CF8}
+  .btn-ghost{background:transparent;color:var(--offwhite);border:1px solid var(--border-clr)}
+  .btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+  section{padding:3.5rem 1.5rem}
+  .sec-label{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--indigo);margin-bottom:0.5rem}
+  .sec-title{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:2rem}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:0.6rem}
+  .skill-tag{padding:0.4rem 0.9rem;border-radius:20px;font-size:0.8rem;font-weight:500;border:1px solid}
+  .tag-ai{background:rgba(99,102,241,0.1);border-color:rgba(99,102,241,0.35);color:#A5B4FC}
+  .tag-tools{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);color:#FCD34D}
+  .tag-dev{background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.3);color:#6EE7B7}
+  .exp-list{display:flex;flex-direction:column;gap:1.5rem}
+  .exp-card{background:var(--card-bg);border:1px solid var(--border-clr);border-radius:12px;padding:1.25rem 1.4rem;position:relative;overflow:hidden}
+  .exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--indigo)}
+  .exp-card.highlight::before{background:var(--amber)}
+  .exp-role{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--offwhite)}
+  .exp-org{font-size:0.85rem;color:var(--indigo);margin:0.15rem 0}
+  .exp-card.highlight .exp-org{color:var(--amber)}
+  .exp-meta{font-size:0.78rem;color:var(--slate);margin-bottom:0.6rem}
+  .exp-body{font-size:0.87rem;color:var(--slate);line-height:1.65}
+  .badge{display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#FCD34D;border-radius:20px;font-size:0.74rem;font-weight:600;padding:0.2rem 0.65rem;margin-bottom:0.6rem}
+  .bullet-list{margin-top:0.5rem;padding-left:1rem;font-size:0.87rem;color:var(--slate);line-height:1.7}
+  .bullet-list li{margin-bottom:2px}
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+  .cert-card{background:var(--card-bg);border:1px solid var(--border-clr);border-radius:12px;padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:0.75rem}
+  .cert-icon{width:34px;height:34px;border-radius:8px;background:rgba(99,102,241,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cert-icon svg{width:16px;height:16px;stroke:var(--indigo);fill:none}
+  .cert-name{font-size:0.82rem;font-weight:500;color:var(--offwhite);line-height:1.4}
+  .cert-issuer{font-size:0.74rem;color:var(--slate);margin-top:2px}
+  .edu-card{background:var(--card-bg);border:1px solid var(--border-clr);border-radius:12px;padding:1.4rem;display:flex;gap:1.2rem;align-items:center}
+  .edu-icon{width:48px;height:48px;border-radius:12px;background:rgba(245,158,11,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .edu-icon svg{width:22px;height:22px;stroke:var(--amber);fill:none}
+  .edu-school{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--offwhite)}
+  .edu-deg{font-size:0.85rem;color:var(--slate);margin-top:2px}
+  .contact-box{background:var(--card-bg);border:1px solid var(--border-clr);border-radius:16px;padding:2.5rem;text-align:center}
+  .contact-box h2{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:0.5rem}
+  .contact-box p{color:var(--slate);font-size:0.9rem;margin-bottom:1.75rem}
+  .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .contact-link{display:flex;align-items:center;gap:6px;padding:0.5rem 1rem;border-radius:8px;border:1px solid var(--border-clr);font-size:0.85rem;color:var(--slate);text-decoration:none;transition:all 0.2s}
+  .contact-link:hover{border-color:var(--indigo);color:var(--offwhite)}
+  hr{border:none;border-top:1px solid var(--border-clr)}
+</style>
+
+<nav>
+  <div class="logo">sri<span>.</span>harsha</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero" id="about">
+  <div class="wrap">
+    <div class="hero-eyebrow">AI &amp; GenAI Enthusiast</div>
+    <h1>Building Intelligent<br><span class="line2">Systems for Tomorrow</span></h1>
+    <p class="hero-sub">BTech 4th year student exploring Generative AI, AI Agents &amp; Automation — and how machines can think, adapt, and assist humans in smarter ways.</p>
+    <div class="terminal">
+      <div class="t-bar"><div class="dot d-r"></div><div class="dot d-y"></div><div class="dot d-g"></div></div>
+      <div class="t-line"><span class="cmd">$ </span><span style="color:#F0EEE8">whoami</span></div>
+      <div class="t-line"><span class="out">→ Sri Harsha Balla</span></div>
+      <div class="t-line" style="margin-top:6px"><span class="cmd">$ </span><span style="color:#F0EEE8">interests</span></div>
+      <div class="t-line"><span class="out">→ [</span> <span class="str">"GenAI"</span>, <span class="str">"AI Agents"</span>, <span class="str">"LLMs"</span> <span class="out">]</span></div>
+      <div class="t-line" style="margin-top:6px"><span class="cmd">$ </span><span style="color:#F0EEE8">location</span></div>
+      <div class="t-line"><span class="out">→ Hyderabad, Telangana 🇮🇳</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/sriharsha-103368278" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        Connect on LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="mailto:srisriharsha.balla@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Get in touch
+      </a>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- SKILLS -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Expertise</div>
+    <div class="sec-title">Skills &amp; Technologies</div>
+    <div class="skills-grid">
+      <span class="skill-tag tag-ai">Generative AI</span>
+      <span class="skill-tag tag-ai">Google Gemini</span>
+      <span class="skill-tag tag-ai">AI Agents</span>
+      <span class="skill-tag tag-ai">Machine Learning</span>
+      <span class="skill-tag tag-dev">Python</span>
+      <span class="skill-tag tag-dev">Java</span>
+      <span class="skill-tag tag-dev">Data Structures</span>
+      <span class="skill-tag tag-dev">Flask</span>
+      <span class="skill-tag tag-dev">Scikit-learn</span>
+      <span class="skill-tag tag-tools">Git & GitHub</span>
+      <span class="skill-tag tag-tools">Google Cloud</span>
+      <span class="skill-tag tag-tools">Figma</span>
+      <span class="skill-tag tag-tools">SQL</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">Journey</div>
+    <div class="sec-title">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-card highlight">
+        <div class="badge">🏆 Guinness World Records™</div>
+        <div class="exp-role">Tech Fest Organizer — Largest Agentic AI Hackathon</div>
+        <div class="exp-org">Malla Reddy University · College's Flagship Tech Fest</div>
+        <div class="exp-meta">Hyderabad, Telangana</div>
+        <div class="exp-body">Coordinated the college's largest-ever tech festival, contributing to a Guinness World Records™ title for the largest Agentic AI hackathon by participation. Managed technical workshops, event logistics, and engaged thousands of student developers.</div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">Sponsorship &amp; Outreach Lead</div>
+        <div class="exp-org">GDG on Campus — Malla Reddy University</div>
+        <div class="exp-meta">August 2025 – Present · Hyderabad</div>
+        <div class="exp-body">Led sponsorship outreach with companies and startups to secure event partnerships. Facilitated coding contests and hackathons, engaging 2,000+ student developers across campus events.</div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">AI Developer Intern</div>
+        <div class="exp-org">Swecha Telangana — VISWAM.AI × IIIT Hyderabad</div>
+        <div class="exp-meta">June 2025 – July 2025 · Summer of AI Program</div>
+        <ul class="bullet-list">
+          <li>Optimized 3+ CNN models, improving prediction accuracy by 15% on real-world datasets.</li>
+          <li>Reduced latency by 20% through hyperparameter tuning while improving R² and RMSE performance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- PROJECTS -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Work</div>
+    <div class="sec-title">Projects</div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-role">CO₂ Emission Prediction Web App</div>
+        <div class="exp-org">Machine Learning + Flask</div>
+        <ul class="bullet-list">
+          <li>Built a regression-based ML model for vehicle CO₂ emission prediction using real-world data.</li>
+          <li>Evaluated model performance using R² and RMSE metrics.</li>
+          <li>Stack: Python, Flask, Scikit-learn.</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-role">Expense Tracker Web Application</div>
+        <div class="exp-org">Full Stack · HTML / CSS / JavaScript</div>
+        <ul class="bullet-list">
+          <li>Engineered a full-stack web app to track 10+ daily expenses with real-time income/expense tracking.</li>
+          <li>Achieved 100% calculation accuracy across all financial operations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CERTS -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Credentials</div>
+    <div class="sec-title">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div><div class="cert-name">Career Essentials in Generative AI</div><div class="cert-issuer">Microsoft &amp; LinkedIn</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div><div class="cert-name">Gemini Certification for Students (K12)</div><div class="cert-issuer">Google</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="cert-name">Google Cloud Certification</div><div class="cert-issuer">Google Cloud</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-5h6v5"/></svg></div>
+        <div><div class="cert-name">Data Visualisation Job Simulation</div><div class="cert-issuer">Tata Group / Forage</div></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div><div class="cert-name">TCS iON Career Edge — Young Professional</div><div class="cert-issuer">TCS iON</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- EDU -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Education</div>
+    <div class="sec-title">Academic Background</div>
+    <div class="edu-card">
+      <div class="edu-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-school">Malla Reddy University, Hyderabad</div>
+        <div class="edu-deg">BTech — Computer Science (AIML) · 4th Year · GPA: 8.33</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:4rem">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build something smart.</h2>
+      <p>Open to collaborations, internships, and conversations about AI.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="https://www.linkedin.com/in/sriharsha-103368278" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="mailto:srisriharsha.balla@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          srisriharsha.balla@gmail.com
+        </a>
+        <a class="contact-link" href="tel:7993784191">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.97-1.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 79937 84191
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
